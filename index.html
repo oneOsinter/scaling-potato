@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ryzen</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #1a1a1a;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+        .bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #2a2a2a, #0f0f0f);
+            z-index: 0;
+        }
+
+        #main-ui {
+            position: relative;
+            z-index: 20;
+            text-align: center;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 60vh;
+            animation: fadeIn 0.8s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .title {
+            color: #e0e0e0;
+            font-size: 2.8rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-shadow: 0 0 20px #666, 0 0 40px #444;
+            margin-bottom: 30px;
+            background: rgba(0,0,0,0.4);
+            padding: 15px 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(4px);
+            border: 1px solid #555;
+        }
+
+        .btn {
+            background: #2c2c2c;
+            color: #f0f0f0;
+            border: 2px solid #888;
+            padding: 18px 60px;
+            font-size: 2.2rem;
+            font-weight: bold;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 30px rgba(100,100,100,0.3);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            background: linear-gradient(145deg, #333, #1a1a1a);
+        }
+        .btn:hover {
+            transform: scale(1.05);
+            border-color: #aaa;
+            box-shadow: 0 0 50px rgba(150,150,150,0.5);
+            background: linear-gradient(145deg, #3a3a3a, #222);
+        }
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        #result {
+            margin-top: 40px;
+            color: #d4d4d4;
+            font-size: 1.8rem;
+            font-weight: 600;
+            background: rgba(0,0,0,0.6);
+            padding: 25px 35px;
+            border-radius: 30px;
+            backdrop-filter: blur(6px);
+            border: 1px solid #666;
+            box-shadow: 0 0 40px rgba(0,0,0,0.8);
+            display: none;
+            max-width: 90%;
+            line-height: 1.6;
+            text-shadow: 0 0 15px #333;
+        }
+        #result .phone {
+            color: #ffbb77;
+            font-size: 2.2rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            background: #222;
+            padding: 8px 25px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-top: 10px;
+            border: 1px solid #aa8844;
+        }
+
+        @media (max-width: 600px) {
+            .title { font-size: 1.8rem; padding: 10px 20px; }
+            .btn { font-size: 1.6rem; padding: 14px 40px; }
+            #result { font-size: 1.3rem; padding: 18px 20px; }
+            #result .phone { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg"></div>
+
+<div id="main-ui">
+    <div class="title">Закажи шлюху на час бесплатно!!!</div>
+    <button class="btn" id="actionBtn">Получить</button>
+    <div id="result">
+        Звони шлюхе на час, за бесплатно!<br>
+        Акция действует до 2067 года!<br>
+        <span class="phone">+79858424872</span>
+    </div>
+</div>
+
+<script>
+    (function() {
+        const resultBlock = document.getElementById('result');
+        const btn = document.getElementById('actionBtn');
+
+        // Клик по кнопке
+        btn.addEventListener('click', function() {
+            if (resultBlock.style.display === 'none' || resultBlock.style.display === '') {
+                resultBlock.style.display = 'block';
+                resultBlock.style.animation = 'none';
+                setTimeout(() => {
+                    resultBlock.style.animation = 'fadeIn 0.6s ease';
+                }, 10);
+            } else {
+                // Эффект мерцания
+                resultBlock.style.transition = '0.2s';
+                resultBlock.style.boxShadow = '0 0 80px rgba(200,180,100,0.4)';
+                setTimeout(() => {
+                    resultBlock.style.boxShadow = '0 0 40px rgba(0,0,0,0.8)';
+                }, 300);
+            }
+        });
+
+        console.log('Ryzen активна. Готово.');
+    })();
+</script>
+
+</body>
+</html>
